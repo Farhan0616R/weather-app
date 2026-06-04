@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Simple Weather</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="weather-container">
+    <div class="weather-card">
+      <!-- search area -->
+      <div class="search-area">
+        <input type="text" id="cityInput" placeholder="enter city name" autocomplete="off">
+        <button id="searchBtn">↵</button>
+      </div>
+
+      <!-- loading & error -->
+      <div id="loadingMsg" class="loading hidden">Loading...</div>
+      <div id="errorMsg" class="error hidden"></div>
+
+      <!-- weather content -->
+      <div id="weatherContent" class="weather-content hidden">
+        <div class="temp-block">
+          <span id="temperature" class="big-temp">--</span>
+          <span class="celsius">°C</span>
+        </div>
+        <div class="city-name" id="cityName">--</div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-value" id="humidity">--%</div>
+            <div class="stat-label">Humidity</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="windSpeed">-- km/h</div>
+            <div class="stat-label">Wind Speed</div>
+          </div>
+        </div>
+        <div class="extra-note" id="extraNote"></div>
+      </div>
+
+      <!-- api key alert -->
+      <div id="apiAlert" class="api-alert hidden">
+        ⚠️ Missing OpenWeatherMap API key.<br>
+        <a href="https://home.openweathermap.org/users/sign_up" target="_blank">Get free key</a> and update <code>API_KEY</code> in script.js
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

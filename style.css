@@ -1,0 +1,216 @@
+/* style.css – clean, minimal, like the reference image */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(145deg, #e0eef5 0%, #c2d9e8 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  
+  .weather-container {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  
+  .weather-card {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 2rem;
+    padding: 2rem 1.5rem 1.8rem;
+    box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
+    transition: 0.2s;
+    text-align: center;
+  }
+  
+  .search-area {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1.8rem;
+  }
+  
+  #cityInput {
+    flex: 1;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1.5px solid #d4e2ec;
+    border-radius: 3rem;
+    background: white;
+    outline: none;
+    transition: 0.2s;
+    text-align: center;
+    color: #1f4e5e;
+    font-weight: 500;
+  }
+  
+  #cityInput:focus {
+    border-color: #2c7a6e;
+    box-shadow: 0 0 0 3px rgba(44, 122, 110, 0.15);
+  }
+  
+  #searchBtn {
+    background: #2c7a6e;
+    border: none;
+    width: 48px;
+    border-radius: 3rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  #searchBtn:hover {
+    background: #1e5f54;
+    transform: scale(0.96);
+  }
+  
+  .loading, .error {
+    margin: 1rem 0;
+    padding: 0.6rem;
+    border-radius: 2rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  
+  .loading {
+    background: #eef3f7;
+    color: #2c7a6e;
+  }
+  
+  .error {
+    background: #ffe9e5;
+    color: #c7442a;
+  }
+  
+  .hidden {
+    display: none;
+  }
+  
+  /* weather content */
+  .weather-content {
+    animation: fadeUp 0.35s ease;
+  }
+  
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .temp-block {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.1rem;
+    margin-top: 0.5rem;
+  }
+  
+  .big-temp {
+    font-size: 5rem;
+    font-weight: 700;
+    color: #1c4a58;
+    line-height: 1;
+  }
+  
+  .celsius {
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: #6f9cb0;
+    margin-left: 0.2rem;
+  }
+  
+  .city-name {
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: #2c6e7e;
+    margin: 0.3rem 0 1.6rem 0;
+    letter-spacing: -0.3px;
+  }
+  
+  .stats-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    margin: 1rem 0 0.6rem;
+  }
+  
+  .stat-card {
+    background: #f0f6fa;
+    flex: 1;
+    padding: 1rem 0.2rem;
+    border-radius: 1.5rem;
+    text-align: center;
+    transition: 0.1s;
+  }
+  
+  .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e5f54;
+    margin-bottom: 0.3rem;
+  }
+  
+  .stat-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6c8b99;
+  }
+  
+  .extra-note {
+    font-size: 0.7rem;
+    color: #9bb7c4;
+    margin-top: 1rem;
+    text-align: center;
+  }
+  
+  .api-alert {
+    background: #fff0d6;
+    padding: 0.8rem;
+    border-radius: 1.2rem;
+    font-size: 0.8rem;
+    margin-top: 1rem;
+    color: #bc7a2e;
+  }
+  
+  .api-alert a {
+    color: #2c7a6e;
+    font-weight: 600;
+  }
+  
+  /* responsive */
+  @media (max-width: 450px) {
+    .weather-card {
+      padding: 1.5rem;
+    }
+    .big-temp {
+      font-size: 4rem;
+    }
+    .celsius {
+      font-size: 1.5rem;
+    }
+    .city-name {
+      font-size: 1.4rem;
+    }
+    .stat-value {
+      font-size: 1.2rem;
+    }
+  }
